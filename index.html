@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel Nitrado - ARK Mobile</title>
+<style>
+  :root {
+    --bg:#0f1115; --card:#181b22; --card-2:#20242e; --border:#2c313e;
+    --text:#e6e9ef; --muted:#9aa3b2; --accent:#3b82f6; --success:#10b981;
+    --danger:#ef4444; --warn:#f59e0b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.4; }
+  h1 { font-size:1.25rem; margin:0 0 4px; text-align:center; }
+  .subtitle { text-align:center; color:var(--muted); font-size:.85rem; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .card h2 { font-size:1rem; margin:0 0 10px; color:#fff; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:480px){ .grid { grid-template-columns:1fr; } }
+  .field { display:flex; flex-direction:column; gap:4px; }
+  label { font-size:.8rem; color:var(--muted); }
+  input[type=text], input[type=password], input[type=number], select {
+    width:100%; padding:9px 10px; background:var(--card-2); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:.9rem; }
+  input:focus, select:focus { outline:none; border-color:var(--accent); }
+  .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { flex:1; min-width:120px; padding:10px 12px; border:none; border-radius:8px; font-weight:600;
+           font-size:.88rem; cursor:pointer; color:#fff; background:var(--accent); }
+  button:active { opacity:.85; }
+  button:disabled { opacity:.5; }
+  .btn-success { background:var(--success); } .btn-danger { background:var(--danger); }
+  .btn-secondary { background:#374151; } .btn-warn { background:var(--warn); color:#111; }
+  .note { font-size:.78rem; color:var(--warn); margin-top:8px; }
+  .hint { font-size:.78rem; color:var(--muted); margin:0 0 10px; }
+
+  details.group { border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:var(--card-2); }
+  details.group > summary { padding:11px 12px; font-weight:600; font-size:.92rem; cursor:pointer; list-style:none;
+                            display:flex; justify-content:space-between; align-items:center; }
+  details.group > summary::-webkit-details-marker { display:none; }
+  details.group > summary::after { content:"+"; color:var(--muted); font-size:1.2rem; }
+  details.group[open] > summary::after { content:"–"; }
+  details.group .inner { padding:0 12px 12px; }
+  details.group .count { font-weight:400; color:var(--muted); font-size:.78rem; margin-left:8px; }
+  details.group input, details.group select { background:var(--card); }
+  .group-actions { display:flex; gap:8px; margin-bottom:10px; }
+  .group-actions button { min-width:0; padding:7px 10px; font-size:.78rem; }
+
+  #console { background:#090b0f; border:1px solid var(--border); border-radius:8px; padding:10px;
+             font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem; color:#cbd5e1;
+             white-space:pre-wrap; word-break:break-word; max-height:300px; overflow-y:auto; }
+  textarea { width:100%; min-height:140px; background:#090b0f; color:#cbd5e1; border:1px solid var(--border);
+             border-radius:8px; padding:10px; font-family:ui-monospace,Menlo,monospace; font-size:.78rem; }
+</style>
+</head>
+<body>
+
+<h1>ARK Mobile · Nitrado Panel</h1>
+<div class="subtitle">Editor de rates y PerLevelStats</div>
+
+<!-- 1. Conexión -->
+<div class="card">
+  <h2>1. Conexión a Nitrado</h2>
+  <div class="grid">
+    <div class="field">
+      <label for="serviceId">ID del servidor</label>
+      <input id="serviceId" type="text" inputmode="numeric" placeholder="Ej: 12345678" />
+    </div>
+    <div class="field">
+      <label for="apiToken">Token de Nitrado (Bearer)</label>
+      <input id="apiToken" type="password" placeholder="Pega tu token aquí" />
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="saveCreds()">Guardar en dispositivo</button>
+    <button class="btn-danger" onclick="clearCreds()">Borrar datos</button>
+  </div>
+  <div class="btn-row">
+    <button onclick="loadSettings()">Cargar settings actuales</button>
+    <button id="btnApply" class="btn-success" onclick="saveSettings()">Guardar y aplicar</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn-warn" onclick="restartServer()">Reiniciar servidor</button>
+  </div>
+  <div class="note">* Los cambios se aplican al reiniciar. Si ves "Failed to fetch", puede ser CORS o token inválido (mira la consola abajo).</div>
+</div>
+
+<!-- 2. Rates principales -->
+<div class="card">
+  <h2>2. Rates principales</h2>
+  <p class="hint">Solo se envían los campos que tengan valor. Déjalos vacíos para no cambiarlos.</p>
+  <div class="grid" id="grid-main"></div>
+</div>
+
+<!-- 3. PerLevelStats -->
+<div class="card">
+  <h2>3. PerLevelStats</h2>
+  <p class="hint">Cada grupo se abre y se edita igual que los rates de arriba. Solo se envían los que rellenes.</p>
+  <div id="groups"></div>
+</div>
+
+<!-- 4. Ajustes extra -->
+<div class="card">
+  <h2>4. Ajustes extra (a tu gusto)</h2>
+  <p class="hint">Agrega cualquier ajuste que no esté arriba: escribe el nombre exacto y el valor.</p>
+  <div id="extras"></div>
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="addExtra()">+ Agregar ajuste</button>
+  </div>
+</div>
+
+<!-- 5. Vista previa -->
+<div class="card">
+  <h2>5. Vista previa (formato .ini)</h2>
+  <p class="hint">Útil para copiar a MacroDroid o pegarlo a mano en GameUserSettings.ini.</p>
+  <textarea id="preview" readonly placeholder="Pulsa 'Generar'"></textarea>
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="generatePreview()">Generar</button>
+    <button class="btn-secondary" onclick="copyPreview()">Copiar</button>
+    <button class="btn-danger" onclick="clearAllFields()">Vaciar todos los campos</button>
+  </div>
+</div>
+
+<!-- 6. Consola -->
+<div class="card">
+  <h2>6. Respuesta de la API / Consola</h2>
+  <div id="console">Listo. Ingresa tu ID y Token y pulsa "Cargar settings actuales" o "Guardar y aplicar".</div>
+</div>
+
+<script>
+  // ---------- Definición de campos ----------
+  const MAIN_FIELDS = [
+    { key:"HarvestAmountMultiplier", label:"Farmeo (HarvestAmountMultiplier)" },
+    { key:"XPMultiplier", label:"Experiencia (XPMultiplier)" },
+    { key:"TamingSpeedMultiplier", label:"Taming (TamingSpeedMultiplier)" },
+    { key:"ResourcesRespawnPeriodMultiplier", label:"Respawn recursos (menor = más rápido)" },
+    { key:"CraftingSpeedMultiplier", label:"Velocidad de crafteo" },
+    { key:"FishingLootQualityMultiplier", label:"Calidad de loot / pesca" },
+    { key:"SupplyCrateLootQualityMultiplier", label:"Calidad de drops (SupplyCrate)" },
+    { key:"MatingIntervalMultiplier", label:"Intervalo de apareamiento (menor = más rápido)" },
+    { key:"MatingSpeedMultiplier", label:"Velocidad de apareamiento" },
+    { key:"LayEggIntervalMultiplier", label:"Intervalo de puesta de huevos (menor = más rápido)" },
+    { key:"EggHatchSpeedMultiplier", label:"Velocidad de eclosión" },
+    { key:"BabyMatureSpeedMultiplier", label:"Maduración de crías" },
+    { key:"BabyImprintingSpeedScale", label:"Velocidad de impronta (Imprint)" },
+    { key:"BabyCuddleIntervalMultiplier", label:"Intervalo de mimos (menor = más rápido)" },
+    { key:"BabyFoodConsumptionSpeedMultiplier", label:"Consumo de comida de crías" },
+    { key:"DinoCharacterFoodDrainMultiplier", label:"Consumo de comida de dinos" },
+    { key:"DayTimeSpeedScale", label:"Velocidad del día" },
+    { key:"NightTimeSpeedScale", label:"Velocidad de la noche" },
+    { key:"PerPlatformMaxStructuresMultiplier", label:"Límite de estructuras en plataforma" },
+    { key:"OverrideStructurePlatformPrevention", label:"Permitir estructuras en plataforma", type:"bool" },
+    { key:"MaxNumberOfPlayersInTribe", label:"Máx. jugadores por tribu", step:"1" }
+  ];
+
+  const STAT_NAMES = [
+    "Vida (Health)","Estamina (Stamina)","Torpor (Torpidity)","Oxígeno (Oxygen)",
+    "Comida (Food)","Agua (Water)","Temperatura","Peso (Weight)",
+    "Daño (Melee)","Velocidad (Speed)","Fortaleza (Fortitude)","Crafteo (Crafting)"
+  ];
+
+  const STAT_GROUPS = [
+    { prefix:"PerLevelStatsMultiplier_Player", title:"Jugador · puntos por nivel", open:true },
+    { prefix:"PerLevelStatsMultiplier_DinoTamed", title:"Dino tameado · puntos por nivel" },
+    { prefix:"PerLevelStatsMultiplier_DinoTamed_Add", title:"Dino tameado · bonus de tameo (Add)" },
+    { prefix:"PerLevelStatsMultiplier_DinoTamed_Affinity", title:"Dino tameado · afinidad (Affinity)" },
+    { prefix:"PerLevelStatsMultiplier_DinoWild", title:"Dino salvaje · puntos por nivel" }
+  ];
+
+  // ---------- Construcción de la interfaz ----------
+  function makeField(key, label, opts = {}) {
+    const div = document.createElement("div");
+    div.className = "field";
+    const lab = document.createElement("label");
+    lab.htmlFor = key; lab.textContent = label;
+    let input;
+    if (opts.type === "bool") {
+      input = document.createElement("select");
+      ["", "true", "false"].forEach(v => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v === "" ? "Sin cambio" : v;
+        input.appendChild(o);
+      });
+    } else {
+      input = document.createElement("input");
+      input.type = "number"; input.step = opts.step || "any";
+      input.placeholder = opts.placeholder || "Sin cambio";
+      input.inputMode = "decimal";
+    }
+    input.id = key;
+    input.dataset.key = key;
+    div.append(lab, input);
+    return div;
+  }
+
+  const gridMain = document.getElementById("grid-main");
+  MAIN_FIELDS.forEach(f => gridMain.appendChild(makeField(f.key, f.label, f)));
+
+  const groupsEl = document.getElementById("groups");
+  STAT_GROUPS.forEach(g => {
+    const details = document.createElement("details");
+    details.className = "group";
+    if (g.open) details.open = true;
+    const summary = document.createElement("summary");
+    summary.innerHTML = `<span>${g.title}<span class="count" data-count="${g.prefix}"></span></span>`;
+    const inner = document.createElement("div");
+    inner.className = "inner";
+
+    const actions = document.createElement("div");
+    actions.className = "group-actions";
+    const fill = document.createElement("button");
+    fill.className = "btn-secondary"; fill.textContent = "Mismo valor a todos";
+    fill.onclick = () => {
+      const v = prompt("Valor para los 12 stats de este grupo:");
+      if (v === null || v.trim() === "") return;
+      document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i => i.value = v.trim());
+      updateCounts();
+    };
+    const clear = document.createElement("button");
+    clear.className = "btn-secondary"; clear.textContent = "Vaciar grupo";
+    clear.onclick = () => {
+      document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i => i.value = "");
+      updateCounts();
+    };
+    actions.append(fill, clear);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    STAT_NAMES.forEach((name, idx) => {
+      const key = `${g.prefix}[${idx}]`;
+      const field = makeField(key, `${idx} · ${name}`);
+      field.querySelector("input").dataset.group = g.prefix;
+      grid.appendChild(field);
+    });
+
+    inner.append(actions, grid);
+    details.append(summary, inner);
+    groupsEl.appendChild(details);
+  });
+
+  document.addEventListener("input", updateCounts);
+  function updateCounts() {
+    STAT_GROUPS.forEach(g => {
+      const n = [...document.querySelectorAll(`[data-group="${g.prefix}"]`)].filter(i => i.value.trim() !== "").length;
+      const el = document.querySelector(`[data-count="${g.prefix}"]`);
+      if (el) el.textContent = n ? `· ${n} con valor` : "";
+    });
+  }
+
+  // Ajustes extra
+  function addExtra(k = "", v = "") {
+    const row = document.createElement("div");
+    row.className = "grid";
+    row.style.marginBottom = "8px";
+    row.innerHTML = `
+      <div class="field"><label>Nombre del ajuste</label><input type="text" class="extra-key" placeholder="Ej: MaxTamedDinos" value="${k}"></div>
+      <div class="field"><label>Valor</label><input type="text" class="extra-val" placeholder="Ej: 5000" value="${v}"></div>`;
+    document.getElementById("extras").appendChild(row);
+  }
+
+  // ---------- Utilidades ----------
+  const consoleEl = document.getElementById("console");
+  function log(msg, append = false) {
+    const text = typeof msg === "string" ? msg : JSON.stringify(msg, null, 2);
+    consoleEl.textContent = append ? consoleEl.textContent + "\n" + text : text;
+    consoleEl.scrollTop = consoleEl.scrollHeight;
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("serviceId").value = localStorage.getItem("nitrado_service_id") || "";
+    document.getElementById("apiToken").value = localStorage.getItem("nitrado_api_token") || "";
+  });
+
+  function saveCreds() {
+    localStorage.setItem("nitrado_service_id", document.getElementById("serviceId").value.trim());
+    localStorage.setItem("nitrado_api_token", document.getElementById("apiToken").value.trim());
+    log("ID y token guardados en este dispositivo.");
+  }
+  function clearCreds() {
+    localStorage.removeItem("nitrado_service_id");
+    localStorage.removeItem("nitrado_api_token");
+    document.getElementById("serviceId").value = "";
+    document.getElementById("apiToken").value = "";
+    log("Credenciales borradas del dispositivo.");
+  }
+  function getCreds() {
+    const id = document.getElementById("serviceId").value.trim();
+    const token = document.getElementById("apiToken").value.trim();
+    if (!id || !token) { log("Falta el ID del servidor o el token de Nitrado."); return null; }
+    return { id, token };
+  }
+
+  function collectConfig() {
+    const config = {};
+    document.querySelectorAll("[data-key]").forEach(i => {
+      const v = i.value.trim();
+      if (v !== "") config[i.dataset.key] = v;
+    });
+    document.querySelectorAll("#extras .grid").forEach(row => {
+      const k = row.querySelector(".extra-key").value.trim();
+      const v = row.querySelector(".extra-val").value.trim();
+      if (k && v !== "") config[k] = v;
+    });
+    return config;
+  }
+
+  function setValue(key, val) {
+    const el = document.getElementById(key);
+    if (!el) return false;
+    el.value = el.tagName === "SELECT" ? String(val).toLowerCase() : val;
+    return true;
+  }
+
+  // ---------- API Nitrado ----------
+  async function api(path, method, creds, body) {
+    const res = await fetch(`https://api.nitrado.net/services/${creds.id}${path}`, {
+      method,
+      headers: {
+        "Authorization": `Bearer ${creds.token}`,
+        "Accept": "application/json",
+        ...(body ? { "Content-Type": "application/json" } : {})
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const raw = await res.text();
+    let data; try { data = JSON.parse(raw); } catch { data = raw; }
+    return { ok: res.ok, status: res.status, data };
+  }
+
+  async function loadSettings() {
+    const creds = getCreds(); if (!creds) return;
+    log("Consultando settings actuales en Nitrado...");
+    try {
+      const r = await api("/gameservers", "GET", creds);
+      if (!r.ok) { log(`HTTP ${r.status}:\n` + (typeof r.data === "string" ? r.data : JSON.stringify(r.data, null, 2))); return; }
+      const settings = r.data?.data?.gameserver?.settings?.config || {};
+      let loaded = 0;
+      Object.entries(settings).forEach(([k, v]) => { if (setValue(k, v)) loaded++; });
+      updateCounts();
+      const names = Object.keys(settings);
+      log(`Listo. Se cargaron ${loaded} campos.\n\nClaves que tu servidor tiene en config (${names.length}):\n` + names.join("\n"));
+    } catch (err) {
+      log(`Error de conexión (posible CORS):\n${err.message}`);
+    }
+  }
+
+  async function saveSettings() {
+    const creds = getCreds(); if (!creds) return;
+    const config = collectConfig();
+    const entries = Object.entries(config);
+    if (!entries.length) { log("No escribiste ningún valor para enviar."); return; }
+
+    const btn = document.getElementById("btnApply");
+    btn.disabled = true;
+    log(`Enviando ${entries.length} ajustes (uno por uno)...`);
+    let ok = 0; const fails = [];
+    try {
+      for (const [key, value] of entries) {
+        const r = await api("/gameservers/settings", "POST", creds, { category: "config", key, value: String(value) });
+        if (r.ok) { ok++; log(`✔ ${key} = ${value}`, true); }
+        else { fails.push(key); log(`✘ ${key} (HTTP ${r.status}): ${typeof r.data === "string" ? r.data : (r.data?.message || JSON.stringify(r.data))}`, true); }
+      }
+      log(`\nTerminado: ${ok} aplicados, ${fails.length} con error.` + (ok ? "\nReinicia el servidor para que tomen efecto." : ""), true);
+    } catch (err) {
+      log(`\nError al enviar (posible CORS):\n${err.message}`, true);
+    } finally { btn.disabled = false; }
+  }
+
+  async function restartServer() {
+    const creds = getCreds(); if (!creds) return;
+    if (!confirm("¿Reiniciar el servidor ahora?")) return;
+    log("Reiniciando servidor...");
+    try {
+      const r = await api("/gameservers/restart", "POST", creds, { message: "Reinicio para aplicar rates", restart_message: "Reinicio para aplicar rates" });
+      log(r.ok ? r.data : `HTTP ${r.status}:\n` + (typeof r.data === "string" ? r.data : JSON.stringify(r.data, null, 2)));
+    } catch (err) { log(`Error de conexión (posible CORS):\n${err.message}`); }
+  }
+
+  // ---------- Vista previa y utilidades ----------
+  function generatePreview() {
+    const lines = Object.entries(collectConfig()).map(([k, v]) => `${k}=${v}`);
+    document.getElementById("preview").value = lines.join("\n") || "(sin valores)";
+  }
+  async function copyPreview() {
+    generatePreview();
+    const t = document.getElementById("preview");
+    try { await navigator.clipboard.writeText(t.value); log("Copiado al portapapeles."); }
+    catch { t.select(); document.execCommand("copy"); log("Copiado."); }
+  }
+  function clearAllFields() {
+    if (!confirm("¿Vaciar todos los campos?")) return;
+    document.querySelectorAll("[data-key]").forEach(i => i.value = "");
+    document.getElementById("extras").innerHTML = "";
+    updateCounts();
+  }
+</script>
+</body>
+</html>
