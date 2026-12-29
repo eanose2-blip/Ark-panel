@@ -163,273 +163,34 @@
 <div class="card">
   <h2>2. Rates principales</h2>
   <p class="hint">Solo se envían los campos que tengan valor. Déjalos vacíos para no cambiarlos.</p>
-  <div class="grid" id="grid-main"></div>
+  <div class="grid" id="grid-main">
+<div class="field"><label for="HarvestAmountMultiplier">Farmeo (HarvestAmountMultiplier)</label><input id="HarvestAmountMultiplier" data-key="HarvestAmountMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="XPMultiplier">Experiencia (XPMultiplier)</label><input id="XPMultiplier" data-key="XPMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="TamingSpeedMultiplier">Velocidad de tameo (TamingSpeedMultiplier)</label><input id="TamingSpeedMultiplier" data-key="TamingSpeedMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="ResourcesRespawnPeriodMultiplier">Respawn de recursos (ResourcesRespawnPeriodMultiplier)</label><input id="ResourcesRespawnPeriodMultiplier" data-key="ResourcesRespawnPeriodMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="CraftingSpeedMultiplier">Velocidad de crafteo (CraftingSpeedMultiplier)</label><input id="CraftingSpeedMultiplier" data-key="CraftingSpeedMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="FishingLootQualityMultiplier">Calidad de pesca (FishingLootQualityMultiplier)</label><input id="FishingLootQualityMultiplier" data-key="FishingLootQualityMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="SupplyCrateLootQualityMultiplier">Calidad de drops (SupplyCrateLootQualityMultiplier)</label><input id="SupplyCrateLootQualityMultiplier" data-key="SupplyCrateLootQualityMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="MatingIntervalMultiplier">Intervalo de apareamiento (MatingIntervalMultiplier)</label><input id="MatingIntervalMultiplier" data-key="MatingIntervalMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="MatingSpeedMultiplier">Velocidad de apareamiento (MatingSpeedMultiplier)</label><input id="MatingSpeedMultiplier" data-key="MatingSpeedMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="LayEggIntervalMultiplier">Intervalo de puesta de huevos (LayEggIntervalMultiplier)</label><input id="LayEggIntervalMultiplier" data-key="LayEggIntervalMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="EggHatchSpeedMultiplier">Velocidad de eclosión (EggHatchSpeedMultiplier)</label><input id="EggHatchSpeedMultiplier" data-key="EggHatchSpeedMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="BabyMatureSpeedMultiplier">Maduración de crías (BabyMatureSpeedMultiplier)</label><input id="BabyMatureSpeedMultiplier" data-key="BabyMatureSpeedMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="BabyImprintingSpeedScale">Velocidad de impronta (BabyImprintingSpeedScale)</label><input id="BabyImprintingSpeedScale" data-key="BabyImprintingSpeedScale" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="BabyCuddleIntervalMultiplier">Intervalo de mimos (BabyCuddleIntervalMultiplier)</label><input id="BabyCuddleIntervalMultiplier" data-key="BabyCuddleIntervalMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="BabyFoodConsumptionSpeedMultiplier">Consumo de comida de crías (BabyFoodConsumptionSpeedMultiplier)</label><input id="BabyFoodConsumptionSpeedMultiplier" data-key="BabyFoodConsumptionSpeedMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="DinoCharacterFoodDrainMultiplier">Consumo de comida de dinos (DinoCharacterFoodDrainMultiplier)</label><input id="DinoCharacterFoodDrainMultiplier" data-key="DinoCharacterFoodDrainMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="DayTimeSpeedScale">Velocidad del día (DayTimeSpeedScale)</label><input id="DayTimeSpeedScale" data-key="DayTimeSpeedScale" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="NightTimeSpeedScale">Velocidad de la noche (NightTimeSpeedScale)</label><input id="NightTimeSpeedScale" data-key="NightTimeSpeedScale" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="PerPlatformMaxStructuresMultiplier">Límite de estructuras en plataforma (PerPlatformMaxStructuresMultiplier)</label><input id="PerPlatformMaxStructuresMultiplier" data-key="PerPlatformMaxStructuresMultiplier" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+<div class="field"><label for="MaxNumberOfPlayersInTribe">Máx. jugadores por tribu (MaxNumberOfPlayersInTribe)</label><input id="MaxNumberOfPlayersInTribe" data-key="MaxNumberOfPlayersInTribe" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div>
+</div>
 </div>
 
 <!-- 3. PerLevelStats -->
 <div class="card">
   <h2>3. PerLevelStats</h2>
   <p class="hint">Cada grupo se abre y se edita igual que los rates de arriba. Al guardar, el panel intentará enviar cada PerLevelStats por la API usando la categoría detectada para “Velocidad de apareamiento”, sin modificar el valor de apareamiento.</p>
-  <div id="groups"></div>
-</div>
-
-<!-- 4. Ajustes extra -->
-<div class="card">
-  <h2>4. Ajustes extra (a tu gusto)</h2>
-  <p class="hint">Al pulsar Cargar settings actuales, aquí aparecen los demás ajustes de tu servidor. También puedes agregar uno a mano con su categoría.</p>
-  <div id="extras"></div>
-  <div class="btn-row">
-    <button class="btn-secondary" onclick="addExtra()">+ Agregar ajuste</button>
-  </div>
-</div>
-
-<!-- 5. Vista previa -->
-<div class="card">
-  <h2>5. Vista previa (formato .ini)</h2>
-  <p class="hint">Vista previa de los ajustes normales y del bloque PerLevelStats para Game.ini. El envío automático de PerLevelStats es un intento adicional por API; si Nitrado rechaza alguna clave, la consola mostrará el error y podrás copiar este bloque a Game.ini.</p>
-  <textarea id="preview" readonly placeholder="Pulsa 'Generar'"></textarea>
-  <div class="btn-row">
-    <button class="btn-secondary" onclick="generatePreview()">Generar</button>
-    <button class="btn-secondary" onclick="copyPreview()">Copiar</button>
-    <button class="btn-danger" onclick="clearAllFields()">Vaciar todos los campos</button>
-  </div>
-</div>
-
-<!-- 6. Consola -->
-<div class="card">
-  <h2>6. Respuesta de la API / Consola</h2>
-  <div id="console">Listo. Ingresa tu ID y Token y pulsa "Cargar settings actuales" o "Guardar y aplicar".</div>
-</div>
-
-<footer class="ark-footer">
-  <div>UNOFFICIAL ARK MOBILE SERVER TOOL</div>
-  <span class="credit-name">BY WZSA ALEMÁN</span>
-  <div class="small">Diseño y personalización · Panel comunitario independiente</div>
-</footer>
-
-<script>
-  // ---------- Definición de campos ----------
-  const MAIN_FIELDS = [
-    { key:"HarvestAmountMultiplier", label:"Farmeo (HarvestAmountMultiplier)" },
-    { key:"XPMultiplier", label:"Experiencia (XPMultiplier)" },
-    { key:"TamingSpeedMultiplier", label:"Taming (TamingSpeedMultiplier)" },
-    { key:"ResourcesRespawnPeriodMultiplier", label:"Respawn recursos (menor = más rápido)" },
-    { key:"CraftingSpeedMultiplier", label:"Velocidad de crafteo" },
-    { key:"FishingLootQualityMultiplier", label:"Calidad de loot / pesca" },
-    { key:"SupplyCrateLootQualityMultiplier", label:"Calidad de drops (SupplyCrate)" },
-    { key:"MatingIntervalMultiplier", label:"Intervalo de apareamiento (menor = más rápido)" },
-    { key:"MatingSpeedMultiplier", label:"Velocidad de apareamiento" },
-    { key:"LayEggIntervalMultiplier", label:"Intervalo de puesta de huevos (menor = más rápido)" },
-    { key:"EggHatchSpeedMultiplier", label:"Velocidad de eclosión" },
-    { key:"BabyMatureSpeedMultiplier", label:"Maduración de crías" },
-    { key:"BabyImprintingSpeedScale", label:"Velocidad de impronta (Imprint)" },
-    { key:"BabyCuddleIntervalMultiplier", label:"Intervalo de mimos (menor = más rápido)" },
-    { key:"BabyFoodConsumptionSpeedMultiplier", label:"Consumo de comida de crías" },
-    { key:"DinoCharacterFoodDrainMultiplier", label:"Consumo de comida de dinos" },
-    { key:"DayTimeSpeedScale", label:"Velocidad del día" },
-    { key:"NightTimeSpeedScale", label:"Velocidad de la noche" },
-    { key:"PerPlatformMaxStructuresMultiplier", label:"Límite de estructuras en plataforma" },
-    { key:"OverrideStructurePlatformPrevention", label:"Permitir estructuras en plataforma", type:"bool" },
-    { key:"MaxNumberOfPlayersInTribe", label:"Máx. jugadores por tribu", step:"1" }
-  ];
-
-  const STAT_NAMES = [
-    "Vida (Health)","Estamina (Stamina)","Torpor (Torpidity)","Oxígeno (Oxygen)",
-    "Comida (Food)","Agua (Water)","Temperatura","Peso (Weight)",
-    "Daño (Melee)","Velocidad (Speed)","Fortaleza (Fortitude)","Crafteo (Crafting)"
-  ];
-
-  const STAT_GROUPS = [
-    { prefix:"PerLevelStatsMultiplier_Player", title:"Jugador · puntos por nivel", open:true },
-    { prefix:"PerLevelStatsMultiplier_DinoTamed", title:"Dino tameado · puntos por nivel" },
-    { prefix:"PerLevelStatsMultiplier_DinoTamed_Add", title:"Dino tameado · bonus de tameo (Add)" },
-    { prefix:"PerLevelStatsMultiplier_DinoTamed_Affinity", title:"Dino tameado · afinidad (Affinity)" },
-    { prefix:"PerLevelStatsMultiplier_DinoWild", title:"Dino salvaje · puntos por nivel" }
-  ];
-
-  // ---------- Construcción de la interfaz ----------
-  function makeField(key, label, opts = {}) {
-    const div = document.createElement("div");
-    div.className = "field";
-    const lab = document.createElement("label");
-    lab.htmlFor = key; lab.textContent = label;
-    let input;
-    if (opts.type === "bool") {
-      input = document.createElement("select");
-      ["", "true", "false"].forEach(v => {
-        const o = document.createElement("option");
-        o.value = v; o.textContent = v === "" ? "Sin cambio" : v;
-        input.appendChild(o);
-      });
-    } else {
-      input = document.createElement("input");
-      input.type = "number"; input.step = opts.step || "any";
-      input.placeholder = opts.placeholder || "Sin cambio";
-      input.inputMode = "decimal";
-    }
-    input.id = key;
-    input.dataset.key = key;
-    div.append(lab, input);
-    return div;
-  }
-
-  const gridMain = document.getElementById("grid-main");
-  MAIN_FIELDS.forEach(f => gridMain.appendChild(makeField(f.key, f.label, f)));
-
-  const groupsEl = document.getElementById("groups");
-  STAT_GROUPS.forEach(g => {
-    const details = document.createElement("details");
-    details.className = "group";
-    if (g.open) details.open = true;
-    const summary = document.createElement("summary");
-    summary.innerHTML = `<span>${g.title}<span class="count" data-count="${g.prefix}"></span></span>`;
-    const inner = document.createElement("div");
-    inner.className = "inner";
-
-    const actions = document.createElement("div");
-    actions.className = "group-actions";
-    const fill = document.createElement("button");
-    fill.className = "btn-secondary"; fill.textContent = "Mismo valor a todos";
-    fill.onclick = () => {
-      const v = prompt("Valor para los 12 stats de este grupo:");
-      if (v === null || v.trim() === "") return;
-      document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i => i.value = v.trim());
-      updateCounts();
-    };
-    const clear = document.createElement("button");
-    clear.className = "btn-secondary"; clear.textContent = "Vaciar grupo";
-    clear.onclick = () => {
-      document.querySelectorAll(`[data-group="${g.prefix}"]`).forEach(i => i.value = "");
-      updateCounts();
-    };
-    actions.append(fill, clear);
-
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    STAT_NAMES.forEach((name, idx) => {
-      const key = `${g.prefix}[${idx}]`;
-      const field = makeField(key, `${idx} · ${name}`);
-      field.querySelector("input").dataset.group = g.prefix;
-      grid.appendChild(field);
-    });
-
-    inner.append(actions, grid);
-    details.append(summary, inner);
-    groupsEl.appendChild(details);
-  });
-
-  document.addEventListener("input", updateCounts);
-  function updateCounts() {
-    STAT_GROUPS.forEach(g => {
-      const n = [...document.querySelectorAll(`[data-group="${g.prefix}"]`)].filter(i => i.value.trim() !== "").length;
-      const el = document.querySelector(`[data-count="${g.prefix}"]`);
-      if (el) el.textContent = n ? `· ${n} con valor` : "";
-    });
-  }
-
-  // Ajustes extra (con categoria)
-  function addExtra(k = "", v = "", cat = "config", auto = false) {
-    const row = document.createElement("div");
-    row.className = "grid extra-row";
-    if (auto) row.dataset.auto = "1";
-    row.style.marginBottom = "12px";
-    row.innerHTML = `
-      <div class="field"><label>Nombre del ajuste</label><input type="text" class="extra-key"></div>
-      <div class="field"><label>Valor</label><input type="text" class="extra-val"></div>
-      <div class="field"><label>Categoría</label><input type="text" class="extra-cat"></div>`;
-    row.querySelector(".extra-key").value = k;
-    row.querySelector(".extra-val").value = v;
-    row.querySelector(".extra-cat").value = cat;
-    document.getElementById("extras").appendChild(row);
-  }
-
-  // ---------- Utilidades ----------
-  const consoleEl = document.getElementById("console");
-  function log(msg, append = false) {
-    const text = typeof msg === "string" ? msg : JSON.stringify(msg, null, 2);
-    consoleEl.textContent = append ? consoleEl.textContent + "\n" + text : text;
-    consoleEl.scrollTop = consoleEl.scrollHeight;
-  }
-
-  window.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("serviceId").value = localStorage.getItem("nitrado_service_id") || "";
-    document.getElementById("apiToken").value = localStorage.getItem("nitrado_api_token") || "";
-  });
-
-  function saveCreds() {
-    localStorage.setItem("nitrado_service_id", document.getElementById("serviceId").value.trim());
-    localStorage.setItem("nitrado_api_token", document.getElementById("apiToken").value.trim());
-    log("ID y token guardados en este dispositivo.");
-  }
-  function clearCreds() {
-    localStorage.removeItem("nitrado_service_id");
-    localStorage.removeItem("nitrado_api_token");
-    document.getElementById("serviceId").value = "";
-    document.getElementById("apiToken").value = "";
-    log("Credenciales borradas del dispositivo.");
-  }
-  function getCreds() {
-    const id = document.getElementById("serviceId").value.trim();
-    const token = document.getElementById("apiToken").value.trim();
-    if (!id || !token) { log("Falta el ID del servidor o el token de Nitrado."); return null; }
-    return { id, token };
-  }
-
-  const keyCat = {}; // categoria de cada ajuste, segun lo que devuelve Nitrado
-
-  function isPerLevelKey(key) {
-    return /^PerLevelStatsMultiplier_(Player|DinoTamed|DinoTamed_Add|DinoTamed_Affinity|DinoWild)\[\d+\]$/.test(key);
-  }
-
-  function collectPerLevelStats() {
-    const stats = {};
-    document.querySelectorAll("[data-key]").forEach(i => {
-      const key = i.dataset.key;
-      const value = i.value.trim();
-      if (value !== "" && isPerLevelKey(key)) stats[key] = value;
-    });
-    return stats;
-  }
-
-  function collectConfig() {
-    const config = {};
-    document.querySelectorAll("[data-key]").forEach(i => {
-      const v = i.value.trim();
-      // PerLevelStats pertenecen a Game.ini, no al endpoint de settings normales.
-      if (v !== "" && !isPerLevelKey(i.dataset.key)) config[i.dataset.key] = v;
-    });
-    document.querySelectorAll("#extras .extra-row").forEach(row => {
-      const k = row.querySelector(".extra-key").value.trim();
-      const v = row.querySelector(".extra-val").value.trim();
-      const c = row.querySelector(".extra-cat").value.trim();
-      if (k && v !== "") { config[k] = v; if (c) keyCat[k] = c; }
-    });
-    return config;
-  }
-
-  function setValue(key, val) {
-    const el = document.getElementById(key);
-    if (!el) return false;
-    el.value = el.tagName === "SELECT" ? String(val).toLowerCase() : val;
-    return true;
-  }
-
-  // ---------- API Nitrado ----------
-  async function api(path, method, creds, body) {
-    const res = await fetch(`https://api.nitrado.net/services/${creds.id}${path}`, {
-      method,
-      headers: {
-        "Authorization": `Bearer ${creds.token}`,
-        "Accept": "application/json",
-        ...(body ? { "Content-Type": "application/json" } : {})
-      },
-      body: body ? JSON.stringify(body) : undefined
-    });
-    const raw = await res.text();
-    let data; try { data = JSON.parse(raw); } catch { data = raw; }
-    return { ok: res.ok, status: res.status, data };
-  }
-
-  async function loadSettings() {
-    const creds = getCreds(); if (!creds) return;
-    log("Consultando 
+  <div id="groups">
+<details class="group" open><summary><span>Jugador · puntos por nivel<span class="count" data-count="PerLevelStatsMultiplier_Player"></span></span></summary><div class="inner"><div class="grid"><div class="field"><label for="PerLevelStatsMultiplier_Player[0]">0 · Vida (Health)</label><input id="PerLevelStatsMultiplier_Player[0]" data-key="PerLevelStatsMultiplier_Player[0]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[1]">1 · Estamina (Stamina)</label><input id="PerLevelStatsMultiplier_Player[1]" data-key="PerLevelStatsMultiplier_Player[1]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[2]">2 · Torpor (Torpidity)</label><input id="PerLevelStatsMultiplier_Player[2]" data-key="PerLevelStatsMultiplier_Player[2]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[3]">3 · Oxígeno (Oxygen)</label><input id="PerLevelStatsMultiplier_Player[3]" data-key="PerLevelStatsMultiplier_Player[3]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[4]">4 · Comida (Food)</label><input id="PerLevelStatsMultiplier_Player[4]" data-key="PerLevelStatsMultiplier_Player[4]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[5]">5 · Agua (Water)</label><input id="PerLevelStatsMultiplier_Player[5]" data-key="PerLevelStatsMultiplier_Player[5]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[6]">6 · Temperatura</label><input id="PerLevelStatsMultiplier_Player[6]" data-key="PerLevelStatsMultiplier_Player[6]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[7]">7 · Peso (Weight)</label><input id="PerLevelStatsMultiplier_Player[7]" data-key="PerLevelStatsMultiplier_Player[7]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[8]">8 · Daño (Melee)</label><input id="PerLevelStatsMultiplier_Player[8]" data-key="PerLevelStatsMultiplier_Player[8]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[9]">9 · Velocidad (Speed)</label><input id="PerLevelStatsMultiplier_Player[9]" data-key="PerLevelStatsMultiplier_Player[9]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[10]">10 · Fortaleza (Fortitude)</label><input id="PerLevelStatsMultiplier_Player[10]" data-key="PerLevelStatsMultiplier_Player[10]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_Player[11]">11 · Crafteo (Crafting)</label><input id="PerLevelStatsMultiplier_Player[11]" data-key="PerLevelStatsMultiplier_Player[11]" data-group="PerLevelStatsMultiplier_Player" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div></div></div></details>
+<details class="group"><summary><span>Dino tameado · puntos por nivel<span class="count" data-count="PerLevelStatsMultiplier_DinoTamed"></span></span></summary><div class="inner"><div class="grid"><div class="field"><label for="PerLevelStatsMultiplier_DinoTamed[0]">0 · Vida (Health)</label><input id="PerLevelStatsMultiplier_DinoTamed[0]" data-key="PerLevelStatsMultiplier_DinoTamed[0]" data-group="PerLevelStatsMultiplier_DinoTamed" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_DinoTamed[1]">1 · Estamina (Stamina)</label><input id="PerLevelStatsMultiplier_DinoTamed[1]" data-key="PerLevelStatsMultiplier_DinoTamed[1]" data-group="PerLevelStatsMultiplier_DinoTamed" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_DinoTamed[2]">2 · Torpor (Torpidity)</label><input id="PerLevelStatsMultiplier_DinoTamed[2]" data-key="PerLevelStatsMultiplier_DinoTamed[2]" data-group="PerLevelStatsMultiplier_DinoTamed" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_DinoTamed[3]">3 · Oxígeno (Oxygen)</label><input id="PerLevelStatsMultiplier_DinoTamed[3]" data-key="PerLevelStatsMultiplier_DinoTamed[3]" data-group="PerLevelStatsMultiplier_DinoTamed" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_DinoTamed[4]">4 · Comida (Food)</label><input id="PerLevelStatsMultiplier_DinoTamed[4]" data-key="PerLevelStatsMultiplier_DinoTamed[4]" data-group="PerLevelStatsMultiplier_DinoTamed" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_DinoTamed[5]">5 · Agua (Water)</label><input id="PerLevelStatsMultiplier_DinoTamed[5]" data-key="PerLevelStatsMultiplier_DinoTamed[5]" data-group="PerLevelStatsMultiplier_DinoTamed" type="number" step="any" inputmode="decimal" placeholder="Sin cambio"></div><div class="field"><label for="PerLevelStatsMultiplier_DinoTamed[6]">6 · Temperatura</label><input id="PerLevelStatsMultiplier_DinoTamed[6]" data-key="PerLevelStatsMultiplier_DinoTamed[6]" data-group="PerLev
